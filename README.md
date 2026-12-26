@@ -4,7 +4,7 @@
 
 **TicketPilot** is an AI-powered customer support ticket triage agent designed to automate and assist with the initial handling of customer support requests.
 
-The project uses Large Language Models (LLMs), Python tools, retrieval-augmented generation (RAG), and API development to build an intelligent support assistant capable of retrieving relevant information, classifying tickets, checking order details, assessing refund eligibility, and drafting policy-grounded responses.
+The project uses a Large Language Model (LLM), Python tools, retrieval-augmented generation (RAG), and API development to build an intelligent support assistant capable of retrieving relevant information, classifying tickets, checking order details, assessing refund eligibility, and drafting policy-grounded responses. The initial LLM integration and tool-calling workflow have been implemented using Groq.
 
 The objective is to develop a practical AI agent that can interact with external tools, retrieve relevant knowledge, make informed decisions, and escalate uncertain cases when human intervention is required.
 
@@ -38,7 +38,7 @@ The project data and knowledge base will be developed progressively throughout t
 ## Technology Stack
 
 - Python
-- Large Language Models (Gemini or Groq)
+- Groq API and Large Language Models (LLMs)
 - LLM Function / Tool Calling
 - Pandas
 - JSON
@@ -53,25 +53,24 @@ The project data and knowledge base will be developed progressively throughout t
 
 ```text
 ticketpilot_support_ticket_triage_agent/
-│
 ├── data/
-│   └── .gitkeep
-│
+│   └── orders.py
 ├── src/
-│   └── __init__.py
-│
+│   ├── __init__.py
+│   ├── order_tools.py
+│   ├── test_groq.py
+│   ├── test_tool_calling.py
+│   └── tool_schemas.py
 ├── tests/
-│   └── .gitkeep
-│
+│   └── test_order_tools.py
 ├── .env.example
-├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
 ## Four-Week Project Roadmap
 
-### Week 1 – First Tool-Calling LLM
+### Week 1 – First Tool-Calling LLM (Completed)
 
 **Objectives:**
 
@@ -85,12 +84,13 @@ ticketpilot_support_ticket_triage_agent/
 
 **Planned Implementation:**
 
-- LLM API integration using Gemini or Groq.
-- `lookup_order_status()` Python function.
-- Tool/function schema definition.
-- Tool-call detection and execution.
-- Tool result returned to the LLM.
-- Final natural-language response.
+- Groq API integration using the `groq` Python client and environment-based API key loading with `python-dotenv`.
+- `get_order_status()` Python function in `src/order_tools.py`, retrieving simulated order details from `data/orders.py` and returning an error for an unknown order ID.
+- `order_tool` function schema in `src/tool_schemas.py`, defining the tool name, description, and required `order_id` parameter.
+- Tool-call detection and execution in `src/test_tool_calling.py`, including extraction of the function name and JSON arguments.
+- Tool results returned to the LLM with the corresponding tool-call ID.
+- Final natural-language customer response generated from the retrieved order information.
+- Basic API connectivity test in `src/test_groq.py` and order lookup tests in `tests/test_order_tools.py`.
 
 ### Week 2 – Multi-Tool Triage Agent
 
@@ -186,9 +186,9 @@ Never commit `.env` or expose API credentials publicly.
 
 ## Current Project Status
 
-**Current Status:** Project Initialised | Week 1 – First Tool-Calling LLM (Pending)
+**Current Status:** Project Initialised | Week 1 – First Tool-Calling LLM (Completed)
 
-The repository and initial project structure have been established. Implementation will progress through the four-week roadmap, with each milestone documented and tested as it is completed.
+The initial Groq integration and complete tool-calling workflow have been implemented and tested. The LLM can request the `get_order_status()` function, the Python application executes it using the simulated order data, and the tool result is returned to the LLM to generate a customer-friendly response. The project will continue through the remaining milestones in the four-week roadmap.
 
 ## Author
 
